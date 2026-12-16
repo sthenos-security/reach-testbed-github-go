@@ -76,7 +76,7 @@ jobs:
           go test ./... 2>&1 | tee .reachable/ci-artifacts/copilot-go-test.log
 
       - name: Setup Reachable
-        uses: sthenos-security/reach-ci-github/actions/setup-reachable@v1.2.0
+        uses: sthenos-security/reach-ci-github/actions/setup-reachable@v1.2.1
         with:
           dist-repo: sthenos-security/reach-dist
           fresh-scan: true
