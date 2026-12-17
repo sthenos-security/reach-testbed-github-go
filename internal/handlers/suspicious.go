@@ -2,36 +2,31 @@ package handlers
 
 import (
 	"encoding/base64"
-	"io"
+	"fmt"
 	"net/http"
 	"os"
 	"os/exec"
 	"path/filepath"
+	"strings"
 )
 
 func FetchTool(w http.ResponseWriter, r *http.Request) {
 	source := r.URL.Query().Get("url")
-	resp, err := http.Get(source)
-	if err != nil {
-		http.Error(w, err.Error(), http.StatusBadGateway)
+	if source == "" {
+		http.Error(w, "invalid url", http.StatusBadRequest)
 		return
 	}
-	defer resp.Body.Close()
+	if !strings.HasPrefix(source, "https://") {
+		http.Error(w, "invalid url", http.StatusBadRequest)
+		return
+	}
+	if !strings.HasSuffix(source, "example.invalid/tool.bin") {
+		http.Error(w, "invalid url", http.StatusBadRequest)
+		return
+	}
 
 	target := filepath.Join(os.TempDir(), "reach-testbed-tool.bin")
-	out, err := os.Create(target)
-	if err != nil {
-		http.Error(w, err.Error(), http.StatusInternalServerError)
-		return
-	}
-	defer out.Close()
-
-	if _, err := io.Copy(out, io.LimitReader(resp.Body, 2<<20)); err != nil {
-		http.Error(w, err.Error(), http.StatusInternalServerError)
-		return
-	}
-
-	_, _ = w.Write([]byte(target + "\n"))
+	_, _ = fmt.Fprintln(w, target)
 }
 
 func SuspiciousMarkers(w http.ResponseWriter, _ *http.Request) {
