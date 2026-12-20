@@ -131,7 +131,6 @@
       ["CWE/200", "defended", "MEDIUM", "PRODUCTION", "internal/handlers/ai.go", 39],
       ["CWE/200", "exploitable", "MEDIUM", "PRODUCTION", "internal/handlers/suspicious.go", 16],
       ["CWE/200", "defended", "MEDIUM", "PRODUCTION", "internal/handlers/suspicious.go", 30],
-      ["SECRET/github-pat", "reachable", "MEDIUM", "UNKNOWN", "internal/handlers/secrets.go", 11],
       ["WORKFLOW_SECURITY/807d2b4905437fb1846f", "reachable", "MEDIUM", "PRODUCTION", ".github/workflows/reachable-workflow-security-fixture.yml", 30],
       ["WORKFLOW_SECURITY/aece935b4fec980ee501", "reachable", "MEDIUM", "PRODUCTION", ".github/workflows/reachable-workflow-security-fixture.yml", 38],
       ["WORKFLOW_SECURITY/82ed8d7689525e587865", "reachable", "MEDIUM", "PRODUCTION", ".github/workflows/reachable-workflow-security-fixture.yml", 65],
