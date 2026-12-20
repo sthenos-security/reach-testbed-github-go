@@ -64,4 +64,3 @@ jobs:
           prompt-profile: balanced
           signal-types: all
           max-batches: "3"
-          rescan-strategy: each_batch
