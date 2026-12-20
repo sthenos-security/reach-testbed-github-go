@@ -25,7 +25,7 @@ on:
       create_pr:
         description: Open a remediation pull request after proof passes
         type: boolean
-        default: true
+        default: false
 
 permissions:
   actions: write

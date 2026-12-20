@@ -25,11 +25,11 @@ on:
       create_pr:
         description: Open a remediation pull request after proof passes
         type: boolean
-        default: true
+        default: false
       publish_report:
         description: Publish the report to the public demo pages (false for a private proof run)
         type: boolean
-        default: true
+        default: false
       reachable_source_ref:
         description: Optional. reach-core ref (branch/tag/SHA) to install Reachable from source; empty uses the posted release
         type: string
