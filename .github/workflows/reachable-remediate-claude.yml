@@ -26,6 +26,14 @@ on:
         description: Open a remediation pull request after proof passes
         type: boolean
         default: false
+      publish_report:
+        description: Publish the report to the public demo pages (false for a private proof run; ignored on a source run)
+        type: boolean
+        default: false
+      reachable_source_ref:
+        description: Optional. reach-core ref (branch/tag/SHA) to install Reachable from source; empty uses the posted release. Set, the report is never published to the public demo pages.
+        type: string
+        default: ""
 
 permissions:
   actions: write
@@ -62,8 +70,10 @@ jobs:
       signal_types: "all"
       max_batches: 3
       rescan_strategy: "each_batch"
-      publish_report: true
+      # Publish only when asked, and never from a source run (a debugging run, not the release proof).
+      publish_report: ${{ inputs.publish_report && inputs.reachable_source_ref == '' }}
       require_ai: true
       fresh_scan: true
       reachable_dist_repo: "sthenos-security/reach-dist"
+      reachable_source_ref: ${{ inputs.reachable_source_ref }}
     secrets: inherit
