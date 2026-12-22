@@ -76,7 +76,7 @@ jobs:
           go test ./... 2>&1 | tee .reachable/ci-artifacts/copilot-go-test.log
 
       - name: Setup Reachable
-        uses: sthenos-security/reach-ci-github/actions/setup-reachable@vNEXT  # TODO(handoff-1): set to the next reach-ci-github tag (no vNEXT tag exists, so the run fails until this is set)
+        uses: sthenos-security/reach-ci-github/actions/setup-reachable@v1.2.4
         with:
           dist-repo: sthenos-security/reach-dist
           fresh-scan: true
