@@ -73,7 +73,7 @@ demo repo.
 | `Run Demo (Copilot E2E)` | Run the proof-gated Copilot demo from this Go repo and fail unless the published artifact contains at least one dispatched Copilot task with a GitHub issue/task identifier. | Yes |
 | `Run Demo (Copilot Alpha Candidate)` | Install a non-published reach-core Test Release candidate dist directly and prove Copilot dispatch from this Go repo before any Marketplace rollout. Like the normal Copilot dispatch lane, this can create multiple PRs for one remediation campaign. | Yes |
 | `Run Demo (Copilot Bundle Replay)` | Re-dispatch Copilot from a saved bundle and pre-dispatch DB artifact so prompt/task changes can be tested without another full Reachable scan. | Yes |
-| `Dispatch Copilot PR Verification` | Trusted scheduled/manual workflow that finds open Copilot PRs and dispatches `Verify Copilot PR` from `main`, avoiding PR-event approval gates for bot-authored PRs. | Yes |
+| `Dispatch Copilot PR Verification` | Trusted workflow, started by a finished Copilot demo or by hand, that finds open Copilot PRs and dispatches `Verify Copilot PR` from `main`, avoiding PR-event approval gates for bot-authored PRs. | Yes |
 | `Agent Parity Check` | Compare Codex, Claude, and Copilot proof artifacts by verified security outcome instead of diff text. | Yes |
 | `Reset Demo` | Delete old `reachable-remediate-*` demo branches before a fresh run. | Optional |
 | `pages-build-deployment` | Publish Verdict Status Page. This is GitHub Pages plumbing created automatically after `Run Demo` publishes results. | No |
